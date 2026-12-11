@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký khuôn mặt</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header></header>
+<main class="grid">
+  <section>
+    <div class="card">
+      <h2>Đăng ký khuôn mặt</h2>
+      <form id="enroll-form">
+        <div class="row">
+          <input type="text" id="user-id" placeholder="user_id" required>
+          <input type="text" id="name" placeholder="Tên (tuỳ chọn)" maxlength="100">
+        </div>
+        <label class="row"><input type="checkbox" id="overwrite"> Ghi đè nếu đã có khuôn mặt</label>
+        <button class="primary" type="submit" id="start">Bắt đầu</button>
+      </form>
+      <p id="form-msg" class="error"></p>
+    </div>
+    <div class="card">
+      <h2>Đã đăng ký</h2>
+      <table><thead><tr><th>user_id</th><th>Tên</th><th></th></tr></thead><tbody id="faces"></tbody></table>
+    </div>
+  </section>
+  <section>
+    <div class="card" id="capture-card">
+      <h2 id="capture-title">Nhập user_id rồi bấm "Bắt đầu"</h2>
+      <div id="capture-area" class="hidden">
+        <div class="cam"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas></div>
+        <div id="guide" class="guide"></div>
+        <div class="row">
+          <button id="rescan" class="primary hidden">Quét lại</button>
+          <button id="close">Đóng camera</button>
+        </div>
+      </div>
+      <div id="result" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/enroll.js"></script>
+</body>
+</html>

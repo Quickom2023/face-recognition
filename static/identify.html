@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận diện khuôn mặt</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header></header>
+<main class="grid">
+  <section>
+    <div class="card">
+      <h2>Thiết lập</h2>
+      <label>Ngưỡng hiển thị: <b id="thr-val"></b><br>
+        <input type="range" id="thr" min="-0.2" max="1" step="0.01" style="width:100%">
+      </label>
+      <p class="muted" style="font-size:.85rem">Chỉ đổi cách hiển thị kết luận. Phiên nhận diện dùng ngưỡng của server.</p>
+      <button id="start" class="primary">Bắt đầu nhận diện</button>
+    </div>
+    <div class="card">
+      <h2>Các phiên gần đây</h2>
+      <div id="session" class="muted">Chưa có phiên nào</div>
+      <p class="muted" style="font-size:.85rem">Mỗi lần quét được lưu chưa gắn nhãn.
+        Gắn nhãn đúng ở <a href="/stats.html">trang Thống kê</a> để tính FAR/FRR.</p>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <div id="capture-area" class="hidden">
+        <div class="cam"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas></div>
+        <div id="guide" class="guide"></div>
+        <div class="row">
+          <button id="again" class="primary hidden">Quét lại</button>
+          <button id="close">Tắt camera</button>
+        </div>
+      </div>
+      <div id="placeholder" class="muted">Bấm "Bắt đầu nhận diện". Mỗi lần quét cho một kết quả; bấm "Quét lại" để quét tiếp.</div>
+      <div id="result" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/identify.js"></script>
+</body>
+</html>
